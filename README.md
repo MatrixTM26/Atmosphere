@@ -87,3 +87,7 @@ If deployed behind a reverse proxy (Nginx/Caddy), ensure the `X-Forwarded-For` h
 ## Credits
 
 Developed by **MatrixTM26** — **Emperor Security Research**, for ethical offensive security and red teaming research.
+
+## Contact
+
+[COSTACT](mailto:anonymous.matrixtm26.dev@gmail.com)
