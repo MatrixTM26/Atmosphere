@@ -132,8 +132,8 @@ body {
     border-radius: var(--Radius-Default);
     flex-shrink: 0;
     transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .IconButton:hover {
@@ -167,8 +167,8 @@ body {
     white-space: nowrap;
     overflow: hidden;
     transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .NavItem i {
@@ -335,8 +335,8 @@ body {
     font-family: var(--Font-Mono);
     resize: vertical;
     transition:
-        border-color 0.15s ease,
-        box-shadow 0.15s ease;
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .BatchForm-Textarea:focus {
@@ -639,8 +639,8 @@ body {
     padding: 6px 12px;
     cursor: pointer;
     transition:
-        background-color 0.15s ease,
-        color 0.15s ease;
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .MapViewToggle-Btn:not(:last-child) {
@@ -736,8 +736,8 @@ body {
     padding: 7px 14px;
     background-color: var(--Bg-Subtle);
     transition:
-        border-color 0.15s ease,
-        transform 0.15s ease;
+    border-color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .MapLink:hover {
@@ -771,9 +771,9 @@ body {
     cursor: pointer;
     font-family: var(--Font-Sans);
     transition:
-        background-color 0.15s ease,
-        transform 0.1s ease,
-        border-color 0.15s ease;
+    background-color 0.15s ease,
+    transform 0.1s ease,
+    border-color 0.15s ease;
 }
 
 .BtnGithub:hover {

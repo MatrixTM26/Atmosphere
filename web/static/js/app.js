@@ -471,9 +471,13 @@ class AtmosphereClient {
         <tr><td>Serial Number</td><td>${Certificate.SerialNumber || "Unknown"}</td></tr>
         <tr><td>Signature Algorithm</td><td>${Certificate.SignatureAlgorithm || "Unknown"}</td></tr>
         <tr><td>Valid From</td><td>${Certificate.NotBefore || "Unknown"}</td></tr>
-        <tr><td>Valid Until</td><td>${Certificate.NotAfter || "Unknown"}</td></tr>
+        <tr><td>Valid Until</td><td>${Certificate.NotAfter ||
+            "Unknown"}</td></tr>
         <tr><td>Expiry Status</td><td>${ExpiryBadge}</td></tr>
-        <tr><td>Self Signed</td><td>${Certificate.IsSelfSigned ? this.WrapBadge("Yes", "Orange") : this.WrapBadge("No", "Green")}</td></tr>
+        <tr><td>Self Signed</td><td>${Certificate.IsSelfSigned ? this.WrapBadge(
+                "Yes",
+                "Orange"
+            ) : this.WrapBadge("No", "Green")}</td></tr>
         <tr><td>TLS Version</td><td>${Certificate.TlsVersion || "Unknown"}</td></tr>
         <tr><td>Cipher Suite</td><td>${Certificate.CipherSuite || "Unknown"}</td></tr>
         <tr><td>DNS Names</td><td>${(Certificate.DnsNames || []).join(", ") || "None Listed"}</td></tr>
@@ -585,7 +589,10 @@ class AtmosphereClient {
 
       <div class="SectionLabel"><i class="fa-solid fa-shield-halved"></i> Security Headers</div>
       <table class="DataTable">
-        <tr><td>Strict-Transport-Security</td><td>${Flags.HasHsts ? this.WrapBadge("Present", "Green") : this.WrapBadge("Missing", "Red")}</td></tr>
+        <tr><td>Strict-Transport-Security</td><td>${Flags.HasHsts ? this.WrapBadge(
+            "Present",
+            "Green"
+        ) : this.WrapBadge("Missing", "Red")}</td></tr>
         <tr><td>Content-Security-Policy</td><td>${Flags.HasCsp ? this.WrapBadge("Present", "Green") : this.WrapBadge("Missing", "Red")}</td></tr>
         <tr><td>X-Frame-Options</td><td>${Flags.HasXFrameOptions ? this.WrapBadge("Present", "Green") : this.WrapBadge("Missing", "Red")}</td></tr>
         <tr><td>X-Content-Type-Options</td><td>${Flags.HasXContentTypeOpts ? this.WrapBadge("Present", "Green") : this.WrapBadge("Missing", "Red")}</td></tr>
@@ -750,16 +757,16 @@ class AtmosphereClient {
 
             const CategoryRowsHtml =
                 Object.keys(GroupedByCategory)
-                    .sort()
-                    .map(
-                        (CategoryName) => `
+                .sort()
+                .map(
+                    (CategoryName) => `
         <tr>
           <td>${CategoryName}</td>
           <td>${GroupedByCategory[CategoryName].map((Name) => this.WrapBadge(Name, "Blue")).join(" ")}</td>
         </tr>
       `
-                    )
-                    .join("") || `<tr><td colspan="2">No known technology signatures detected</td></tr>`;
+                )
+                .join("") || `<tr><td colspan="2">No known technology signatures detected</td></tr>`;
 
             ContentElement.innerHTML = `
         <div class="ResultHeader">
@@ -814,12 +821,12 @@ class AtmosphereClient {
 
             const SubdomainRowsHtml =
                 (ResultData.Subdomains || [])
-                    .map(
-                        (SubdomainName) => `
+                .map(
+                    (SubdomainName) => `
         <tr><td colspan="2">${SubdomainName}</td></tr>
       `
-                    )
-                    .join("") || `<tr><td colspan="2">No subdomains discovered</td></tr>`;
+                )
+                .join("") || `<tr><td colspan="2">No subdomains discovered</td></tr>`;
 
             ContentElement.innerHTML = `
         <div class="ResultHeader">
@@ -1141,7 +1148,8 @@ class AtmosphereClient {
         </div>
       </div>
       <div class="MapEmbed" id="${MapContainerId}" data-lat="${GeoData.Latitude}" data-lon="${GeoData.Longitude}" data-label="${GeoData.City || ""}, ${GeoData.Country || ""}"></div>
-      <div class="GlobeEmbed" id="${GlobeContainerId}" data-lat="${GeoData.Latitude}" data-lon="${GeoData.Longitude}" data-label="${GeoData.City || ""}, ${GeoData.Country || ""}" style="display: none;"></div>
+      <div class="GlobeEmbed" id="${GlobeContainerId}" data-lat="${GeoData.Latitude}" data-lon="${GeoData.Longitude}" data-label="${GeoData.City || ""}, ${GeoData.Country ||
+            ""}" style="display: none;"></div>
       <div class="MapLinkRow">
         <a class="MapLink" href="${GeoData.GoogleMapUrl}" target="_blank"><i class="fa-brands fa-google"></i> Open in Google Maps</a>
         <a class="MapLink" href="${GeoData.OsmMapUrl}" target="_blank"><i class="fa-solid fa-map"></i> Open in OpenStreetMap</a>
@@ -1506,11 +1514,26 @@ class AtmosphereClient {
     BuildGeoTableHtml(GeoData) {
         return `
       <table class="DataTable">
-        ${this.BuildDataRow("City", GeoData.City || "Unknown")}
-        ${this.BuildDataRow("Region", GeoData.Region || "Unknown")}
-        ${this.BuildDataRow("Country", `${GeoData.Country || "Unknown"} (${GeoData.CountryCode || "-"})`)}
-        ${this.BuildDataRow("Continent", GeoData.Continent || "Unknown")}
-        ${this.BuildDataRow("Postal Code", GeoData.PostalCode || "Unknown")}
+        ${this.BuildDataRow(
+            "City",
+            GeoData.City || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Region",
+            GeoData.Region || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Country",
+            `${GeoData.Country || "Unknown"} (${GeoData.CountryCode || "-"})`
+        )}
+        ${this.BuildDataRow(
+            "Continent",
+            GeoData.Continent || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Postal Code",
+            GeoData.PostalCode || "Unknown"
+        )}
         ${this.BuildDataRow("Latitude", GeoData.Latitude || "0")}
         ${this.BuildDataRow("Longitude", GeoData.Longitude || "0")}
         ${this.BuildDataRow("Altitude", GeoData.Altitude || "Not Available")}
@@ -1548,24 +1571,66 @@ class AtmosphereClient {
 
       <div class="SectionLabel"><i class="fa-solid fa-desktop"></i> Device & Browser</div>
       <table class="DataTable">
-        ${this.BuildDataRow("Device Type", this.ResolveDeviceBadge(ReportData.Device.DeviceType))}
-        ${this.BuildDataRow("OS Name", ReportData.Device.OsName || "Unknown")}
-        ${this.BuildDataRow("OS Version", ReportData.Device.OsVersion || "Unknown")}
-        ${this.BuildDataRow("Vendor", ReportData.Device.DeviceVendor || "Unknown")}
-        ${this.BuildDataRow("Model", ReportData.Device.DeviceModel || "Unknown")}
-        ${this.BuildDataRow("Browser", ReportData.Device.BrowserName || "Unknown")}
-        ${this.BuildDataRow("Browser Version", ReportData.Device.BrowserVersion || "Unknown")}
-        ${this.BuildDataRow("Engine", `${ReportData.Device.EngineName || "Unknown"} ${ReportData.Device.EngineVersion || ""}`)}
-        ${this.BuildDataRow("Bot Detected", ReportData.Device.IsBot ? this.WrapBadge("Yes", "Red") : this.WrapBadge("No", "Green"))}
-        ${this.BuildDataRow("Platform", ClientHintPayload.PlatformName || "Unknown")}
-        ${this.BuildDataRow("Screen Resolution", `${ClientHintPayload.ScreenWidth} x ${ClientHintPayload.ScreenHeight}`)}
-        ${this.BuildDataRow("Pixel Ratio", ClientHintPayload.PixelRatio)}
-        ${this.BuildDataRow("Touch Support", ClientHintPayload.TouchSupport ? "Yes" : "No")}
+        ${this.BuildDataRow(
+            "Device Type",
+            this.ResolveDeviceBadge(ReportData.Device.DeviceType)
+        )}
+        ${this.BuildDataRow(
+            "OS Name",
+            ReportData.Device.OsName || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "OS Version",
+            ReportData.Device.OsVersion || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Vendor",
+            ReportData.Device.DeviceVendor || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Model",
+            ReportData.Device.DeviceModel || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Browser",
+            ReportData.Device.BrowserName || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Browser Version",
+            ReportData.Device.BrowserVersion || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Engine",
+            `${ReportData.Device.EngineName || "Unknown"} ${ReportData.Device.EngineVersion || ""}`
+        )}
+        ${this.BuildDataRow(
+            "Bot Detected",
+            ReportData.Device.IsBot ? this.WrapBadge("Yes", "Red") : this.WrapBadge("No", "Green")
+        )}
+        ${this.BuildDataRow(
+            "Platform",
+            ClientHintPayload.PlatformName || "Unknown"
+        )}
+        ${this.BuildDataRow(
+            "Screen Resolution",
+            `${ClientHintPayload.ScreenWidth} x ${ClientHintPayload.ScreenHeight}`
+        )}
+        ${this.BuildDataRow(
+            "Pixel Ratio",
+            ClientHintPayload.PixelRatio
+        )}
+        ${this.BuildDataRow(
+            "Touch Support",
+            ClientHintPayload.TouchSupport ? "Yes" : "No"
+        )}
       </table>
 
       <div class="SectionLabel"><i class="fa-solid fa-network-wired"></i> Network & Client</div>
       <table class="DataTable">
-        ${this.BuildDataRow("Public IP", ReportData.Network.PublicIp || "Unknown")}
+        ${this.BuildDataRow(
+            "Public IP",
+            ReportData.Network.PublicIp || "Unknown"
+        )}
         ${this.BuildDataRow("Local IP(s)", LocalIpsDisplay)}
         ${this.BuildDataRow("Protocol", ReportData.Network.Protocol || "Unknown")}
         ${this.BuildDataRow("Accept Language", ReportData.Network.AcceptLang || "Unknown")}

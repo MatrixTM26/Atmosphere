@@ -203,8 +203,8 @@ code {
     color: var(--text-secondary);
     font-size: 13px;
     transition:
-        background 0.12s,
-        color 0.12s;
+    background 0.12s,
+    color 0.12s;
     text-decoration: none;
 }
 
@@ -339,9 +339,9 @@ code {
     font-size: 12px;
     text-decoration: none;
     transition:
-        background 0.12s,
-        color 0.12s,
-        border-color 0.12s;
+    background 0.12s,
+    color 0.12s,
+    border-color 0.12s;
     white-space: nowrap;
 }
 
@@ -741,8 +741,8 @@ p {
     align-items: center;
     gap: 4px;
     transition:
-        background 0.12s,
-        color 0.12s;
+    background 0.12s,
+    color 0.12s;
     font-family: var(--font-sans);
 }
 
